@@ -1,0 +1,16 @@
+k8s_service_host: "localhost"
+
+kube_proxy_replacement: true
+
+encryption_enabled: true
+encryption_type: wireguard
+
+hubble_enabled: true
+hubble_relay_enabled: true
+hubble_ui_enabled: true
+
+gateway_api_enabled: true
+envoy_enabled: true
+
+bpf_socket_lb: true
+bpf_host_services: true

@@ -1,0 +1,56 @@
+---
+
+############################################
+# 1️⃣ RKE2 CLI (TOUS NODES : masters+workers)
+############################################
+
+- name: Ajouter PATH RKE2 global (tous nodes)
+  copy:
+    dest: /etc/profile.d/rke2.sh
+    mode: '0755'
+    content: |
+      export PATH=$PATH:/var/lib/rancher/rke2/bin:/usr/local/bin
+
+
+############################################
+# 2️⃣ KUBECTL + KUBECONFIG (MASTERS SEULEMENT)
+############################################
+
+- name: Créer dossier kube root (masters)
+  file:
+    path: /root/.kube
+    state: directory
+    mode: '0700'
+  when: "'masters' in group_names"
+
+- name: Copier kubeconfig pour root (masters)
+  copy:
+    src: /etc/rancher/rke2/rke2.yaml
+    dest: /root/.kube/config
+    remote_src: yes
+    mode: '0600'
+  when: "'masters' in group_names"
+  ignore_errors: true
+
+- name: Ajouter KUBECONFIG global (masters)
+  lineinfile:
+    path: /etc/profile.d/rke2.sh
+    line: 'export KUBECONFIG=/etc/rancher/rke2/rke2.yaml'
+  when: "'masters' in group_names"
+
+
+############################################
+# 3️⃣ CLI CILIUM (MASTERS SEULEMENT)
+############################################
+
+- name: Installer cilium CLI (masters)
+  shell: |
+    CILIUM_CLI_VERSION=$(curl -s https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt)
+    CLI_ARCH=amd64
+    curl -L --fail --remote-name-all https://github.com/cilium/cilium-cli/releases/download/${CILIUM_CLI_VERSION}/cilium-linux-${CLI_ARCH}.tar.gz
+    tar xzvf cilium-linux-${CLI_ARCH}.tar.gz
+    mv cilium /usr/local/bin/
+    rm -f cilium-linux-${CLI_ARCH}.tar.gz
+  args:
+    creates: /usr/local/bin/cilium
+  when: "'masters' in group_names"

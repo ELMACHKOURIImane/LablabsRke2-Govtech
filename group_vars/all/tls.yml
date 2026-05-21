@@ -1,0 +1,5 @@
+tls_sans:
+  - "poc-ran-master1"
+#  - "gcam-prod-master2"
+#  - "gcam-prod-master3"
+#  - "gcam-prod-worker1"

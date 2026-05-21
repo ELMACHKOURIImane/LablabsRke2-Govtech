@@ -1,0 +1,37 @@
+rke2_version: v1.34.3+rke2r3
+rke2_cni: cilium
+
+# =========================
+# 🔧 CLUSTER CONFIG
+# =========================
+
+k8s_cluster: prod-cluster
+rke2_servers_group_name: masters
+rke2_agents_group_name: workers
+rke2_data_path: /var/lib/rancher/rke2
+
+rke2_ingress_controller: traefik
+rke2_server_manifests_templates:
+  - rke2-traefik-config.yaml.j2
+rke2_cluster_cidr:
+  - 10.42.0.0/16
+
+rke2_service_cidr:
+  - 10.43.0.0/16
+
+rke2_cluster_domain: cluster.local
+
+rke2_bind_address: "{{ ansible_default_ipv4.address }}"
+force_ipv6_fallback: true
+
+rke2_disable:
+  - rke2-kube-proxy
+
+# =========================
+# 🌐 PROXY ENTREPRISE
+# =========================
+
+#rke2_environment_options:
+#  - "HTTP_PROXY=http://192.168.215.178:3128"
+#  - "HTTPS_PROXY=http://192.168.215.178:3128"
+#  - "NO_PROXY=127.0.0.1,localhost,192.168.215.0/24,192.168.215.200,10.42.0.0/16,10.43.0.0/16"

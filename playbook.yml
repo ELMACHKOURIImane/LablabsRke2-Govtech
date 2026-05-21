@@ -1,0 +1,38 @@
+#---
+#- hosts: k8s_cluster
+#  become: true
+#  roles:
+#    - common
+
+#- hosts: k8s_cluster
+#  become: true
+#  roles:
+#    - cilium-config
+
+#- hosts: k8s_cluster
+#  become: true
+#  roles:
+#    - lablabs.rke2
+---
+- name: Common config
+  hosts: k8s_cluster
+  become: true
+  roles:
+    - common
+- name: Install RKE2
+  hosts: k8s_cluster
+  become: true
+  roles:
+    - lablabs.rke2
+- name: Traefik config
+  hosts: masters
+  become: true
+  roles:
+    - traefik
+# 🔥 IMPORTANT → seulement masters
+- name: Cilium config (masters only)
+  hosts: masters
+  become: true
+  roles:
+    - cilium-config
+

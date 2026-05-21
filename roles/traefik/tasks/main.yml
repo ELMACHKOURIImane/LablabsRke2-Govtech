@@ -1,0 +1,6 @@
+---
+- name: Deploy Traefik HelmChartConfig
+  template:
+    src: rke2-traefik-config.yaml.j2
+    dest: /var/lib/rancher/rke2/server/manifests/rke2-traefik-config.yaml
+    mode: '0644'
